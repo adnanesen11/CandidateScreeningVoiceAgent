@@ -9,16 +9,21 @@ The system consists of a server that handles the bidirectional streaming and AWS
 .
 ├── public/                 # Frontend web application files
 │   ├── index.html          # Main application entry point
+│   ├── prompts/            # System prompt templates
 │   └── src/                # Frontend source code
 │       ├── lib/            # Core frontend libraries
 │       │   ├── play/       # Audio playback components
 │       │   └── util/       # Utility functions and managers
+│       ├── interview.js    # Interview-specific logic
 │       ├── main.js         # Main application logic
 │       └── style.css       # Application styling
 ├── src/                    # TypeScript source files
 │   ├── client.ts           # AWS Bedrock client implementation
 │   ├── server.ts           # Express server implementation
+│   ├── index-cli.ts        # Command-line interface for audio processing
+│   ├── consts.ts           # Application constants
 │   └── types.ts            # TypeScript type definitions
+├── input-audio-example/    # Sample audio files for CLI testing
 └── tsconfig.json           # TypeScript configuration
 ```
 
@@ -76,6 +81,8 @@ npm run build
 ```
 
 ### Quick Start
+
+#### Web Interface Mode
 1. Start the server:
 ```bash
 npm start
@@ -87,6 +94,26 @@ http://localhost:3000
 ```
 
 3. Grant microphone permissions when prompted.
+
+#### Command-Line Interface Mode
+Process pre-recorded audio files without the web interface:
+
+```bash
+npm run cli
+```
+
+This will:
+- Read audio from `./input-audio-example/japan16k.raw` (16kHz, mono, s16le format)
+- Process it through Amazon Nova Sonic
+- Save outputs to `./output/` directory:
+  - `output-audio.raw` - Audio response from Nova Sonic
+  - `transcription.txt` - Transcribed conversation
+  - `analysis.txt` - Any tool analysis results
+
+To convert the output audio to WAV format:
+```bash
+ffmpeg -f s16le -ar 24000 -ac 1 -i output/output-audio.raw output/output-audio.wav
+```
 
 ### More Detailed Examples
 1. Starting a conversation:

@@ -1,25 +1,82 @@
-# Amazon Nova model cookbook 
+# Candidate Screening Voice Agent
 
-## Getting Started
+AI-powered voice agent for conducting candidate screening interviews using Amazon Nova Sonic.
 
-To get started with the code examples, ensure you have access to [Amazon Bedrock](https://aws.amazon.com/bedrock/). Then clone this repo and navigate to one of the folders above. Detailed instructions are provided in each folder's README.
+## Quick Setup
 
-### Enable AWS IAM permissions for Bedrock
+### 1. Prerequisites
+- Node.js (v14 or higher)
+- AWS Account with Bedrock access
+- AWS CLI installed
 
-The AWS identity you assume from your environment (which is the [*Studio/notebook Execution Role*](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html) from SageMaker, or could be a role or IAM User for self-managed notebooks or other use-cases), must have sufficient [AWS IAM permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) to call the Amazon Bedrock service.
-
-To grant Bedrock access to your identity, you can:
-
-- Open the [AWS IAM Console](https://us-east-1.console.aws.amazon.com/iam/home?#)
-- Find your [Role](https://us-east-1.console.aws.amazon.com/iamv2/home?#/roles) (if using SageMaker or otherwise assuming an IAM Role), or else [User](https://us-east-1.console.aws.amazon.com/iamv2/home?#/users)
-- Select *Add Permissions > Create Inline Policy* to attach new inline permissions, open the *JSON* editor and paste in the below example policy:
-
+### 2. AWS Configuration
+Run AWS configure to set up your credentials:
+```bash
+aws configure --profile bedrock-test
 ```
+
+Enter your:
+- AWS Access Key ID
+- AWS Secret Access Key
+- Default region: `us-east-1`
+- Default output format: `json`
+
+### 3. Install Dependencies
+Navigate to the websocket-nodejs folder:
+```bash
+cd speech-to-speech/sample-codes/websocket-nodejs
+npm install
+```
+
+### 4. Environment Setup (Optional)
+Create a `.env` file in the websocket-nodejs folder if you need custom configuration:
+```env
+AWS_PROFILE=bedrock-test
+AWS_REGION=us-east-1
+PORT=3000
+```
+
+### 5. Build and Run
+```bash
+npm run build
+npm start
+```
+
+Then open your browser to `http://localhost:3000`
+
+## Project Structure
+
+This repo contains Amazon Nova samples, but you only need:
+```
+speech-to-speech/sample-codes/websocket-nodejs/
+```
+
+All other folders are reference examples and not required for the candidate screening agent.
+
+## Usage
+
+### Web Interface
+1. Start the server: `npm start`
+2. Open browser to `http://localhost:3000`
+3. Grant microphone permissions
+4. Start the interview
+
+### CLI Mode (Testing)
+Process pre-recorded audio:
+```bash
+npm run cli
+```
+
+Outputs will be saved to `./output/` directory.
+
+## IAM Permissions
+
+Your AWS identity needs Bedrock access. Attach this policy:
+```json
 {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "BedrockFullAccess",
             "Effect": "Allow",
             "Action": ["bedrock:*"],
             "Resource": "*"
@@ -28,28 +85,8 @@ To grant Bedrock access to your identity, you can:
 }
 ```
 
-> ⚠️ **Note 1:** With Amazon SageMaker, your notebook execution role will typically be *separate* from the user or role that you log in to the AWS Console with. If you'd like to explore the AWS Console for Amazon Bedrock, you'll need to grant permissions to your Console user/role too.
+## Troubleshooting
 
-> ⚠️ **Note 2:** For top level folder changes, please reach out to the GitHub maintainers.
-
-For more information on the fine-grained action and resource permissions in Bedrock, check out the [Bedrock Developer Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html).
-
-## Contributing
-
-We welcome community contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-## Security
-
-See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
-
-## License
-
-This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE) file.
-
-## 👏 Contributors
-
-Shout out to these awesome contributors:
-
-<a href="https://github.com/aws-samples/amazon-nova-samples/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=aws-samples/amazon-nova-samples" />
-</a>
+- **Connection issues**: Verify AWS credentials with `aws sts get-caller-identity --profile bedrock-test`
+- **Microphone not working**: Check browser permissions
+- **Build errors**: Delete `node_modules` and run `npm install` again
