@@ -1,0 +1,22 @@
+# AWS SDK and Core Dependencies
+boto3
+botocore
+
+# Data Processing
+pandas
+numpy
+retrying
+
+# Image and Media Processing
+Pillow
+
+# Jupyter and Interactive Computing
+ipywidgets
+pickleshare
+
+# Strands Framework for Agents
+strands-agents
+strands-agents-tools
+
+# Additional Utilities
+typing_extensions

@@ -1,0 +1,11 @@
+output
+.DS_Store
+.ipynb_checkpoints
+.venv
+__pycache__
+.local_data
+node_modules
+package-lock.json
+.raw
+settings.local.json
+.env
